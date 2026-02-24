@@ -23,7 +23,7 @@ private enum DefaultsKey {
     static let username = "username"
 }
 
-// MARK: ╔═══[ TASK #355 – Username speichern ]═════════════╗
+// MARK: ╔═══[ TASK 1.4 #355 – Username speichern ]═════════╗
 // MARK: ║ Eingabe und persistente Speicherung mit Defaults ║
 // MARK: ╚══════════════════════════════════════════════════╝
 
@@ -32,38 +32,48 @@ struct ContentView: View {
     @State private var username: String = ""
 
     var body: some View {
-        VStack(spacing: 16) {
-            // Title block
-            Text("TraumJobs")
-                .font(.largeTitle.bold())
+        NavigationStack {
+            VStack(spacing: 16) {
+                // Title block
+                Text("TraumJobs")
+                    .font(.largeTitle.bold())
 
-            // Username input block
-            TextField("Username eingeben", text: $username)
-                .textFieldStyle(.roundedBorder)
-                .submitLabel(.done)
-                .onSubmit {
+                // Username input block
+                TextField("Username eingeben", text: $username)
+                    .textFieldStyle(.roundedBorder)
+                    .submitLabel(.done)
+                    .onSubmit {
+                        saveUsername()
+                    }
+
+                // Save action block
+                Button("Username speichern") {
                     saveUsername()
                 }
+                .buttonStyle(.borderedProminent)
 
-            // Save action block
-            Button("Username speichern") {
-                saveUsername()
-            }
-            .buttonStyle(.borderedProminent)
+                // Username status block
+                if username.isEmpty {
+                    Text("Noch kein Username gespeichert.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Gespeichert: \(username)")
+                        .foregroundStyle(.secondary)
+                }
 
-            // Username status block
-            if username.isEmpty {
-                Text("Noch kein Username gespeichert.")
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("Gespeichert: \(username)")
-                    .foregroundStyle(.secondary)
+                // Settings navigation block
+                NavigationLink("Zu den Einstellungen") {
+                    SettingsView()
+                }
+                .buttonStyle(.bordered)
+                .padding(.top, 8)
             }
-        }
-        .padding()
-        // Load saved username on app start
-        .onAppear {
-            loadUsername()
+            .padding()
+            .navigationTitle("Start")
+            // Load saved username on app start
+            .onAppear {
+                loadUsername()
+            }
         }
     }
 
