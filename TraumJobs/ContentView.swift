@@ -15,18 +15,66 @@
 
 import SwiftUI
 
-// MARK: ╔══ [ TraumJobs ] ═══╗
-// MARK: ║  ContentView.swift ║
-// MARK: ╚════════════════════╝
+// Project Section
+// ContentView for TraumJobs
 
-// MARK: ═══ [ Start ] ═══
+// UserDefaults key for username persistence
+private enum DefaultsKey {
+    static let username = "username"
+}
+
+// MARK: ╔═══[ TASK #355 – Username speichern ]═════════════╗
+// MARK: ║ Eingabe und persistente Speicherung mit Defaults ║
+// MARK: ╚══════════════════════════════════════════════════╝
+
 struct ContentView: View {
+    // State for editable username text
+    @State private var username: String = ""
+
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 16) {
+            // Title block
             Text("TraumJobs")
                 .font(.largeTitle.bold())
+
+            // Username input block
+            TextField("Username eingeben", text: $username)
+                .textFieldStyle(.roundedBorder)
+                .submitLabel(.done)
+                .onSubmit {
+                    saveUsername()
+                }
+
+            // Save action block
+            Button("Username speichern") {
+                saveUsername()
+            }
+            .buttonStyle(.borderedProminent)
+
+            // Username status block
+            if username.isEmpty {
+                Text("Noch kein Username gespeichert.")
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Gespeichert: \(username)")
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding()
+        // Load saved username on app start
+        .onAppear {
+            loadUsername()
+        }
+    }
+
+    // Save username to UserDefaults
+    private func saveUsername() {
+        UserDefaults.standard.set(username, forKey: DefaultsKey.username)
+    }
+
+    // Load username from UserDefaults
+    private func loadUsername() {
+        username = UserDefaults.standard.string(forKey: DefaultsKey.username) ?? ""
     }
 }
 
