@@ -22,6 +22,11 @@ import SwiftData
 // MARK: ╔═══[ TASK 2.1 #361 Job Model erstellen ]══════╗
 // MARK: ║ SwiftData Model Klasse mit Job Eigenschaften ║
 // MARK: ╚══════════════════════════════════════════════╝
+
+// MARK: ╔═══[ TASK 2.4 #364 Zusätzliche Eigenschaften ]══╗
+// MARK: ║ Favorit Status und Skills Beziehung hinzufügen ║
+// MARK: ╚════════════════════════════════════════════════╝
+
 @Model
 final class Job {
     // Required properties for the job entity
@@ -30,15 +35,25 @@ final class Job {
     var details: String
     var salary: Double
 
+    // Additional properties for favorite and skills
+    var isFavorite: Bool
+
+    @Relationship(inverse: \Skill.jobs)
+    var skills: [Skill]
+
     init(
         id: UUID = UUID(),
         title: String,
         details: String,
-        salary: Double
+        salary: Double,
+        isFavorite: Bool = false,
+        skills: [Skill] = []
     ) {
         self.id = id
         self.title = title
         self.details = details
         self.salary = salary
+        self.isFavorite = isFavorite
+        self.skills = skills
     }
 }

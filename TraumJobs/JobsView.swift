@@ -22,6 +22,7 @@ import SwiftData
 // MARK: ╔═══[ TASK 2.3 #363 Jobs laden ]═══════════════════╗
 // MARK: ║ Gespeicherte Jobs aus SwiftData laden und zeigen ║
 // MARK: ╚══════════════════════════════════════════════════╝
+
 struct JobsView: View {
     // Query loads all saved jobs from SwiftData
     @Query private var jobs: [Job]

@@ -22,6 +22,7 @@ import SwiftData
 // MARK: ╔═══[ TASK 2.2 #362 Job speichern ]══════════╗
 // MARK: ║ Job Eingabeformular mit Speichern Funktion ║
 // MARK: ╚════════════════════════════════════════════╝
+
 struct JobAddView: View {
     // SwiftData model context for inserts
     @Environment(\.modelContext) private var modelContext
