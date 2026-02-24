@@ -18,7 +18,7 @@ import SwiftUI
 // Project Section
 // Settings screen for TraumJobs app
 
-// MARK: ╔═══[ TASK 1.5 #356 – Settings Screen ]════════════╗
+// MARK: ╔═══[ TASK 1.5 #356 - Settings Screen ]════════════╗
 // MARK: ║ App-Einstellungen anlegen und persistent sichern ║
 // MARK: ╚══════════════════════════════════════════════════╝
 

@@ -23,7 +23,7 @@ private enum DefaultsKey {
     static let username = "username"
 }
 
-// MARK: ╔═══[ TASK 1.4 #355 – Username speichern ]═════════╗
+// MARK: ╔═══[ TASK 1.4 #355 - Username speichern ]═════════╗
 // MARK: ║ Eingabe und persistente Speicherung mit Defaults ║
 // MARK: ╚══════════════════════════════════════════════════╝
 
