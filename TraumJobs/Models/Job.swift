@@ -27,6 +27,9 @@ import SwiftData
 // MARK: ║ Favorit Status und Skills Beziehung hinzufügen ║
 // MARK: ╚════════════════════════════════════════════════╝
 
+// MARK: ╔═══[ TASK 2.6 #366 Bild für Job speichern ]═════╗
+// MARK: ║   Job Bilddaten als zusätzliche Eigenschaf     ║
+// MARK: ╚════════════════════════════════════════════════╝
 @Model
 final class Job {
     // Required properties for the job entity
@@ -41,13 +44,17 @@ final class Job {
     @Relationship(inverse: \Skill.jobs)
     var skills: [Skill]
 
+    // Optional image data for selected job photo
+    var imageData: Data?
+
     init(
         id: UUID = UUID(),
         title: String,
         details: String,
         salary: Double,
         isFavorite: Bool = false,
-        skills: [Skill] = []
+        skills: [Skill] = [],
+        imageData: Data? = nil
     ) {
         self.id = id
         self.title = title
@@ -55,5 +62,6 @@ final class Job {
         self.salary = salary
         self.isFavorite = isFavorite
         self.skills = skills
+        self.imageData = imageData
     }
 }
