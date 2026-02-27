@@ -25,10 +25,18 @@ struct JobsFavoriteView: View {
     // MARK: ║ Nur favorisierte Jobs aus SwiftData anzeigen ║
     // MARK: ╚══════════════════════════════════════════════╝
 
+    // MARK: ╔═══[ TASK 3.3 #372 Jobs und Favoriten sortieren ]══╗
+    // MARK: ║ Favoriten alphabetisch nach Titel sortiert laden  ║
+    // MARK: ╚═══════════════════════════════════════════════════╝
+
     // Filtered query loads only favorite jobs
-    @Query(filter: #Predicate<Job> { job in
-        job.isFavorite == true
-    }) private var favoriteJobs: [Job]
+    @Query(
+        filter: #Predicate<Job> { job in
+            job.isFavorite == true
+        },
+        sort: \Job.title,
+        order: .forward
+    ) private var favoriteJobs: [Job]
 
     // Holds selected favorite job for detail sheet
     @State private var selectedJob: Job?

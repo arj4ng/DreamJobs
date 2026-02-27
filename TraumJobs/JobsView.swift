@@ -20,13 +20,16 @@ import SwiftData
 // Jobs list screen for TraumJobs
 
 struct JobsView: View {
-    
     // MARK: ╔═══[ TASK 2.3 #363 Jobs laden ]═══════════════════╗
     // MARK: ║ Gespeicherte Jobs aus SwiftData laden und zeigen ║
     // MARK: ╚══════════════════════════════════════════════════╝
 
+    // MARK: ╔═══[ TASK 3.3 #372 Jobs und Favoriten sortieren ]════╗
+    // MARK: ║    Jobs alphabetisch nach Titel sortiert laden      ║
+    // MARK: ╚═════════════════════════════════════════════════════╝
+
     // Query loads all saved jobs from SwiftData
-    @Query private var jobs: [Job]
+    @Query(sort: \Job.title, order: .forward) private var jobs: [Job]
 
     // Holds selected job for the details sheet
     @State private var selectedJob: Job?
@@ -43,10 +46,10 @@ struct JobsView: View {
                 // List rows for all saved jobs
                 ForEach(jobs) { job in
                     
-                    // MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]════════╗
-                    // MARK: ║ Job Auswahl öffnet ein Sheet mit Detailansicht   ║
-                    // MARK: ╚══════════════════════════════════════════════════╝
-                    
+                    // MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]══════╗
+                    // MARK: ║ Job Auswahl öffnet ein Sheet mit Detailansicht ║
+                    // MARK: ╚════════════════════════════════════════════════╝
+
                     Button {
                         selectedJob = job
                     } label: {
@@ -65,10 +68,9 @@ struct JobsView: View {
                     }
                     .buttonStyle(.plain)
 
-                    // MARK: ╔═══[ TASK 3.1 #370 Swipe Action zum Favorisieren ]╗
-                    // MARK: ║ Jobs per Wischgeste als Favorit umschalten       ║
+                    // MARK: ╔══[ TASK 3.1 #370 Swipe Action zum Favorisieren ]═╗
+                    // MARK: ║    Jobs per Wischgeste als Favorit umschalten    ║
                     // MARK: ╚══════════════════════════════════════════════════╝
-                    
                     .swipeActions {
                         Button {
                             toggleFavorite(for: job)
