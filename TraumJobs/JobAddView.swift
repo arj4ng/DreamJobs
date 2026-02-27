@@ -20,14 +20,6 @@ import UIKit
 // Project Section
 // Create and save new jobs
 
-// MARK: ╔═══[ TASK 2.2 #362 Job speichern ]══════════╗
-// MARK: ║ Job Eingabeformular mit Speichern Funktion ║
-// MARK: ╚════════════════════════════════════════════╝
-
-// MARK: ╔═══[ TASK 2.6 #366 Bild für Job speichern ]══╗
-// MARK: ║ Bild auswählen und zusammen mit Job sichern ║
-// MARK: ╚═════════════════════════════════════════════╝
-
 struct JobAddView: View {
     // SwiftData model context for inserts
     @Environment(\.modelContext) private var modelContext
@@ -43,6 +35,9 @@ struct JobAddView: View {
 
     var body: some View {
         NavigationStack {
+            // MARK: ╔═══[ TASK 2.2 #362 Job speichern ]══════════╗
+            // MARK: ║ Job Eingabeformular mit Speichern Funktion ║
+            // MARK: ╚════════════════════════════════════════════╝
             Form {
                 // Job title input
                 TextField("Jobtitel", text: $title)
@@ -53,6 +48,10 @@ struct JobAddView: View {
                 // Job salary input
                 TextField("Gehalt", text: $salaryText)
                     .keyboardType(.decimalPad)
+
+                // MARK: ╔═══[ TASK 2.6 #366 Bild für Job speichern ]══╗
+                // MARK: ║ Bild auswählen und zusammen mit Job sichern ║
+                // MARK: ╚═════════════════════════════════════════════╝
 
                 // Image preview block
                 if let selectedImage {

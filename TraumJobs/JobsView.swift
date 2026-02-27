@@ -19,15 +19,12 @@ import SwiftData
 // Project Section
 // Jobs list screen for TraumJobs
 
-// MARK: ╔═══[ TASK 2.3 #363 Jobs laden ]═══════════════════╗
-// MARK: ║ Gespeicherte Jobs aus SwiftData laden und zeigen ║
-// MARK: ╚══════════════════════════════════════════════════╝
-
-// MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]════════╗
-// MARK: ║ Job Auswahl öffnet ein Sheet mit Detailansicht   ║
-// MARK: ╚══════════════════════════════════════════════════╝
-
 struct JobsView: View {
+    
+    // MARK: ╔═══[ TASK 2.3 #363 Jobs laden ]═══════════════════╗
+    // MARK: ║ Gespeicherte Jobs aus SwiftData laden und zeigen ║
+    // MARK: ╚══════════════════════════════════════════════════╝
+
     // Query loads all saved jobs from SwiftData
     @Query private var jobs: [Job]
 
@@ -45,6 +42,11 @@ struct JobsView: View {
 
                 // List rows for all saved jobs
                 ForEach(jobs) { job in
+                    
+                    // MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]════════╗
+                    // MARK: ║ Job Auswahl öffnet ein Sheet mit Detailansicht   ║
+                    // MARK: ╚══════════════════════════════════════════════════╝
+                    
                     Button {
                         selectedJob = job
                     } label: {
@@ -62,6 +64,22 @@ struct JobsView: View {
                         .padding(.vertical, 4)
                     }
                     .buttonStyle(.plain)
+
+                    // MARK: ╔═══[ TASK 3.1 #370 Swipe Action zum Favorisieren ]╗
+                    // MARK: ║ Jobs per Wischgeste als Favorit umschalten       ║
+                    // MARK: ╚══════════════════════════════════════════════════╝
+                    
+                    .swipeActions {
+                        Button {
+                            toggleFavorite(for: job)
+                        } label: {
+                            Label(
+                                job.isFavorite ? "Nicht Favorit" : "Favorit",
+                                systemImage: job.isFavorite ? "star.slash" : "star.fill"
+                            )
+                        }
+                        .tint(job.isFavorite ? .gray : .yellow)
+                    }
                 }
             }
             .navigationTitle("Jobs")
@@ -79,6 +97,11 @@ struct JobsView: View {
                 }
             }
         }
+    }
+
+    // Toggles favorite state for the selected job
+    private func toggleFavorite(for job: Job) {
+        job.isFavorite.toggle()
     }
 }
 

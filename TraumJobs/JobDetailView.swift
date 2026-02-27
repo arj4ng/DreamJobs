@@ -18,15 +18,17 @@ import SwiftUI
 // Project Section
 // Job details screen
 
-// MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]═╗
-// MARK: ║ Detailansicht für einen ausgewählten Job  ║
-// MARK: ╚═══════════════════════════════════════════╝
 struct JobDetailView: View {
     // Selected job passed from jobs list
     let job: Job
 
     var body: some View {
         NavigationStack {
+            
+            // MARK: ╔═══[ TASK 2.5 #365 Sheet für Job Details ]═╗
+            // MARK: ║ Detailansicht für einen ausgewählten Job  ║
+            // MARK: ╚═══════════════════════════════════════════╝
+            
             List {
                 // Main job information block
                 Section("Job") {

@@ -19,12 +19,13 @@ import SwiftData
 // Project Section
 // Skill model for TraumJobs
 
-// MARK: ╔═══[ TASK 2.4 #364 Skill Beziehung für Job ]════╗
-// MARK: ║ Einfaches Skill Model für Job Skills Zuordnung ║
-// MARK: ╚════════════════════════════════════════════════╝
-
 @Model
 final class Skill {
+    
+    // MARK: ╔═══[ TASK 2.4 #364 Skill Beziehung für Job ]════╗
+    // MARK: ║ Einfaches Skill Model für Job Skills Zuordnung ║
+    // MARK: ╚════════════════════════════════════════════════╝
+
     // Basic properties for a skill
     var id: UUID
     var title: String

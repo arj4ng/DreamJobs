@@ -18,10 +18,6 @@ import SwiftUI
 // Project Section
 // Settings screen for TraumJobs app
 
-// MARK: ╔═══[ TASK 1.5 #356 - Settings Screen ]════════════╗
-// MARK: ║ App-Einstellungen anlegen und persistent sichern ║
-// MARK: ╚══════════════════════════════════════════════════╝
-
 struct SettingsView: View {
     // User profile settings (persisted)
     @AppStorage("username") private var username: String = ""
@@ -52,6 +48,11 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
+            
+            // MARK: ╔═══[ TASK 1.5 #356 - Settings Screen ]════════════╗
+            // MARK: ║ App-Einstellungen anlegen und persistent sichern ║
+            // MARK: ╚══════════════════════════════════════════════════╝
+            
             Form {
                 // General settings block
                 Section("Allgemein") {
