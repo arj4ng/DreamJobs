@@ -68,6 +68,16 @@ struct ContentView: View {
                 }
                 .buttonStyle(.bordered)
                 .padding(.top, 8)
+
+                // MARK: ╔═══[ TASK 3.2 #371 Favoriten laden ]════════╗
+                // MARK: ║ Navigation zur separaten Favoriten Ansicht ║
+                // MARK: ╚════════════════════════════════════════════╝
+
+                // Favorites navigation block
+                NavigationLink("Zu den Favoriten") {
+                    JobsFavoriteView()
+                }
+                .buttonStyle(.bordered)
             }
             .padding()
             .navigationTitle("Start")
